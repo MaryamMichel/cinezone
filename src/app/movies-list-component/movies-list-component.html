@@ -1,0 +1,25 @@
+<div class="container mt-4">
+  <a [routerLink]="['']" >Reture</a>
+    <h2 class="mb-4">Liste des Movies</h2>
+<a [routerLink]="['/movies/new']" class="btn btn-sm btn-secondary mb-3">Création</a>
+    <!-- Message d'erreur -->
+    @if (errorMessage) {
+    <div class="alert alert-danger">
+        {{ errorMessage }}
+    </div>
+    }
+
+     <div class="row">
+    @for (movie of movies; track movie.id){
+        <div class="col-md-6 mb-4">
+      <div class="card h-100 shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title text-primary">{{ movie.title }}</h5>
+          <p class="card-text">{{ movie.director }}</p>
+          <a [routerLink]="['/movies', movie.id]" >Voir</a>         
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>

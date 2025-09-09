@@ -1,0 +1,37 @@
+<div class="container my-4">
+    <a routerLink="/movies" class="btn btn-link p-0 mb-3">&larr; Retour</a>
+
+    @if (loading) {
+    <div class="d-flex justify-content-center my-5">
+        <div class="spinner-border" role="status" aria-label="Chargement"></div>
+    </div>
+    }
+
+    @if (movie && !loading) {
+    <div class="card">
+        <div class="card-body">
+            <h3 class="card-title">{{ movie.title }} ({{ movie.release_year }})</h3>
+            <h6 class="card-subtitle text-muted mb-2">
+                Réalisateur : {{ movie.director }}
+            </h6>
+            <p class="card-text">
+                <strong>Note :</strong> {{ movie.rating }}/10 <br />
+                <strong>Catégorie :</strong> {{ movie.category_id }} <br />
+                <button 
+                    class="btn btn-primary m-1" 
+                    type="submit" 
+                    [routerLink]="['/movies', movie.id, 'edit']" 
+                    >Modifier
+                </button>
+                
+                <button 
+                    (click)="deleteMovie(movie.id!)" 
+                    class="btn btn-danger m-1" 
+                    type="submit"
+                    >Supprimer
+                </button>
+            </p>
+        </div>
+    </div>
+    }
+</div>

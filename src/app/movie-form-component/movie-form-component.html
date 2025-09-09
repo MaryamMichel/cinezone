@@ -1,0 +1,121 @@
+<div class="container mt-4">
+    <h2 class="mb-4">{{ isEditing ? "Modification d'un film" : "Creation d'un film" }}</h2>
+
+    <form #movieForm="ngForm" (ngSubmit)="movieForm.valid && onSubmit()">
+
+        <!-- TITLE -->
+        <div class="mb-3">
+            <label for="title" class="form-label">Title : </label>
+
+            <input 
+                type="text" 
+                class="form-control"
+                [(ngModel)]="movie.title"
+                #titltCtrl="ngModel" 
+                name="title" 
+                id="title" 
+                required
+                maxlength="100"
+            >
+
+            @if (titltCtrl.errors&& titltCtrl.touched || movieForm.submitted ) {
+            <div class="alert alert-danger">Le titre est requis</div>
+            }
+        </div>
+
+        <!-- DIRECTORE -->
+        <div class="mb-3">
+            <label for="director" class="form-label">Réalisateur : </label>
+            <input 
+                type="text" 
+                [(ngModel)]="movie.director" 
+                #directorCtrl="ngModel" 
+                name="director" 
+                class="form-control"
+                id="director" 
+                required 
+                maxlength="100"
+            >
+
+            @if (directorCtrl.errors&& directorCtrl.touched || movieForm.submitted ) {
+            <div class="alert alert-danger">Le réalisateur est requis</div>
+            }
+
+        </div>
+
+        <!-- RATING -->
+        <div class="mb-3">
+            <label for="rating" class="form-label">Note :</label>
+            <input 
+                type="number" 
+                [(ngModel)]="movie.rating" 
+                #ratingCtrl="ngModel" 
+                name="rating" 
+                class="form-control"
+                id="rating" 
+                required
+                min="0"
+                max="10"
+            >
+
+            @if (ratingCtrl.errors?.['required'] && (ratingCtrl.touched || movieForm.submitted)) {
+            <div class="alert alert-danger">La note est requise</div>
+            }
+
+            @if ((ratingCtrl.errors?.['min'] || ratingCtrl.errors?.['max']) 
+                && (ratingCtrl.touched || movieForm.submitted)) {
+            <div class="alert alert-danger">La note doit être comprise entre 0 et 10</div>
+            }
+        </div>
+
+            <!-- RELEASE YEAR -->
+        <div class="mb-3">
+            <label for="release_year" class="form-label">Année de sortie :</label>
+            <input 
+                type="number" 
+                [(ngModel)]="movie.release_year" 
+                #releaseYearCtrl="ngModel" 
+                name="release_year"
+                class="form-control" 
+                id="release_year" 
+                required
+                max="2030"
+                min="1900"
+            >
+
+            @if (releaseYearCtrl.errors?.['required'] && (releaseYearCtrl.touched || movieForm.submitted)) {
+            <div class="alert alert-danger">L'année de sortie est requise</div>
+            }
+
+            @if ((releaseYearCtrl.errors?.['min'] || releaseYearCtrl.errors?.['max']) 
+                && (releaseYearCtrl.touched || movieForm.submitted)) {
+            <div class="alert alert-danger">L'année doit être comprise entre 1900 et 2030</div>
+            }
+        </div>
+
+        <!-- CATEGORY ID -->
+        <div class="mb-3">
+            <label for="category_id" class="form-label">Catégorie :</label>
+            <select 
+                class="form-select" 
+                required 
+                [(ngModel)]="movie.category_id" 
+                #categoryIdCtrl="ngModel" 
+                name="category_id"
+                id="category_id" 
+                aria-label="select example"
+            >
+            <option value="">Sélectionner une catégorie</option>
+            <option value="1">Science Fiction</option>
+            <option value="2">Drama</option>
+            </select>
+            @if (categoryIdCtrl.errors&& categoryIdCtrl.touched || movieForm.submitted ) {
+                <div class="alert alert-danger">La catégorie est requise</div>
+            }
+        </div>
+
+        <!-- SUBMIT BTN -->
+        <button class="btn btn-primary m-1" type="submit" [disabled]="!movieForm.valid">{{ isEditing ? 'Modifier':'Créer' }}</button> 
+        <a [routerLink]="isEditing ? ['/movies', movie.id ] : ['/movies']"  class="btn btn-secondary m-1">Annuler</a>
+   </form>
+</div>
