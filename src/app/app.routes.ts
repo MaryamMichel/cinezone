@@ -4,6 +4,9 @@ import { MoviesListComponent } from './movies-list-component/movies-list-compone
 import { MovieDetailComponent } from './movie-detail-component/movie-detail-component';
 import { MovieFormComponent } from './movie-form-component/movie-form-component';
 import { RegisterComponent } from './register-component/register-component';
+import { LoginComponent } from './login-component/login-component';
+
+
 
 export const routes: Routes = [
     {
@@ -22,7 +25,10 @@ export const routes: Routes = [
         path: 'movies/:id/edit', component:  MovieFormComponent 
     },
     { 
-        path: 'signup', component:  RegisterComponent 
+        path: 'signup', component:  RegisterComponent
+    },
+    { 
+        path: 'login', component:  LoginComponent
     },
     
 ];
