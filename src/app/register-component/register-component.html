@@ -2,7 +2,7 @@
 
     @if (!loginSuccess) {
 
-     <h2 class="mb-4">Formumaire d'inscription</h2>
+     <h2 class="mb-4">F-ormumaire d'inscription</h2>
     <form #registerForm="ngForm" class="row g-3 needs-validation" novalidate (ngSubmit)="registerForm.valid && signUp()">
 
         <!-- Name -->
@@ -55,7 +55,7 @@
                 required
                 id="password" 
                 name="password"
-                [(ngModel)]="user.password"
+                [(ngModel)]="password"
                 #passwordCtrl="ngModel"
                 minlength="10"
             >
@@ -93,12 +93,17 @@
             Please provide a valid city.
             </div>
         </div>
+            <button type="button" (click)="deBug()">
+                Debug values
+                </button>
          <!-- SUBMIT BTN -->
         <div class="col-12">
             <button class="btn btn-primary m-1" type="submit" [disabled]="!registerForm.valid">S'inscrire</button>
             <a [routerLink]="['']"  class="btn btn-secondary m-1">Annuler</a>
         </div>
     </form>
+
+
 }
     @if (loginSuccess) {
         <div class="alert alert-success mt-3">

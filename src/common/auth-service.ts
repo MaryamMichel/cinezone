@@ -1,16 +1,44 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { User } from '../model/user.interface';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  constructor( private http: HttpClient){}
-  private baseUrl = "http://localhost:3000"
 
-  register(user: User): Observable<User> {
-    return this.http.post<User>(`${this.baseUrl}/users`, user)
+  user: User | null = null;
+  constructor( private http: HttpClient){}
+  private baseUrl = "http://localhost:3000";
+  
+  register(name: string, email: string, password: string): Observable<User> {
+
+    return this.http.post<User>(`${this.baseUrl}/users`, 
+      {
+        name: name,
+        email: email,
+        password: password
+     },
+      { withCredentials: true });
+  }
+
+  login( email: string, password: string ): Observable<User> {
+     return this.http.post<User>(`${this.baseUrl}/login`, 
+      {
+        email: email,
+        password: password
+     },
+     { withCredentials: true}
+    ).pipe(
+      tap({
+        next: (u) => {
+          this.user = u;
+        },
+        error: () => {
+          this.user = null;
+        }
+      })
+    )
   }
 }

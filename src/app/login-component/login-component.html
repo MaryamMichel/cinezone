@@ -1,1 +1,83 @@
-<p>login-component works!</p>
+<div class="container mt-4">
+
+     <h2 class="mb-4">Formumaire de connection </h2>
+    <form #loginForm="ngForm" class="row g-3 needs-validation" novalidate (ngSubmit)="loginForm.valid && login()">
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label for="email" class="form-label">Email :</label>
+            <input 
+                type="email" 
+                class="form-control" 
+                aria-describedby="inputGroupPrepend" 
+                required
+                id="email" 
+                name="email"
+                [(ngModel)]="user.email"
+                #emailCtrl="ngModel"
+                pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$"
+            >
+            @if (emailCtrl.errors?.['required'] && (emailCtrl.touched || loginForm.submitted) ) {
+            <div class="alert alert-danger">Le email est requis</div>
+            }
+            @if (emailCtrl.errors?.['pattern'] && (emailCtrl.touched || loginForm.submitted)) {
+                <div class="alert alert-danger">L'email n'est pas valide</div>
+            }
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+            <label for="password" class="form-label">Mot de passe :</label>
+            <input 
+                type="password" 
+                class="form-control" 
+                aria-describedby="inputGroupPrepend" 
+                required
+                id="password" 
+                name="password"
+                [(ngModel)]="password"
+                #passwordCtrl="ngModel"
+                minlength="10"
+            >
+            @if (passwordCtrl.errors?.['required'] && (passwordCtrl.touched || loginForm.submitted)) {
+            <div class="alert alert-danger">Le mot de passe est requis</div>
+            }
+
+            @if (passwordCtrl.errors?.['minlength'] && (passwordCtrl.touched || loginForm.submitted)) {
+            <div class="alert alert-danger">Le mot de passe doit contenir au moins 10 caractères</div>
+            }
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-3">
+            <label for="password" class="form-label">Confirmer le mot de passe :</label>
+            <input 
+                type="password" 
+                class="form-control" 
+                aria-describedby="inputGroupPrepend" 
+                required
+                id="confirmPassword" 
+                name="confirmPassword"
+                [(ngModel)]="confirmpassword"
+                #cpwCtrl="ngModel"
+                minlength="10"
+            >
+            @if (cpwCtrl.errors?.['required'] && (cpwCtrl.touched || loginForm.submitted)) {
+            <div class="alert alert-danger">La confirmation du mot de passe est requise</div>
+            }
+
+            @if (cpwCtrl.errors?.['minlength'] && (cpwCtrl.touched || loginForm.submitted)) {
+            <div class="alert alert-danger">Les mots de passe ne correspondent pas</div>
+            }
+            <div class="invalid-feedback">
+            Please provide a valid city.
+            </div>
+        </div>
+         <!-- SUBMIT BTN -->
+        <div class="col-12">
+            <button class="btn btn-primary m-1" type="submit" [disabled]="!loginForm.valid">Se Connecter</button>
+            <a [routerLink]="['']"  class="btn btn-secondary m-1">Annuler</a>
+        </div>
+    </form>
+
+</div>

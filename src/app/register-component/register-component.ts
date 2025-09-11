@@ -16,19 +16,28 @@ export class RegisterComponent {
 
   user: User = {
     name: "",
-    email: "",
-    password: ""
+    email: ""
   }
+    
+  password: string = "";
+
   confirmpassword: string = "";
+
   loginSuccess = false;
- 
+
+  deBug(){
+     console.log(this.user, this.password, this.confirmpassword)
+  }
+
   signUp(): void {
-    if (this.user.password !== this.confirmpassword) {
+    if (this.password !== this.confirmpassword) {
       this.toastr.error("Les mots de passe ne correspondent pas");
       return;
     }
 
-    this.authService.register(this.user).subscribe({
+    console.log("VALUES TO SEND:", this.user.name, this.user.email, this.password);
+
+    this.authService.register( this.user.name, this.user.email, this.password ).subscribe({
       next: () => {
         this.loginSuccess = true;
         this.toastr.success("Vous êtes inscrit ! Vous pouvez maintenant vous connecter.");
