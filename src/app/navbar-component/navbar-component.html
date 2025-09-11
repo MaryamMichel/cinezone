@@ -19,14 +19,27 @@
         </li>
       </ul>
 
+      
 
       <ul class="navbar-nav ms-auto">
+        @if (authService.user) {
+          <li class="nav-item">
+             <a class="nav-link active" (click)="logout($event)" >logout</a>
+          </li>
+          <li class="nav-item">
+             <a class="nav-link active" [routerLink]="'/profile'">Profile</a>
+          </li>
+          <li class="nav-item">
+             <a class="nav-link active">{{ authService.user.name }}</a>
+          </li>
+        } @else {
         <li class="nav-item">
-          <a class="nav-link active" [routerLink]="'/signup'">S'inscrire</a>
+          <a class="nav-link active" [routerLink]="'/signup'">Sign Up</a>
         </li>
         <li class="nav-item">
-          <a class="nav-link active" [routerLink]="'/login'">S'identifier</a>
+          <a class="nav-link active" [routerLink]="'/login'">Login</a>
         </li>
+        }
       </ul>
     </div>
   </div>

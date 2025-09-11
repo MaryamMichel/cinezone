@@ -11,6 +11,17 @@ export class AuthService {
   user: User | null = null;
   constructor( private http: HttpClient){}
   private baseUrl = "http://localhost:3000";
+
+  refreshProfile(): void {
+    this.http.get<User>(`${this.baseUrl}/profile`, { withCredentials: true }).subscribe({
+      next: (u) => {
+        this.user = u;
+      },
+      error: () => {
+        this.user = null;
+      },
+    });
+  }
   
   register(name: string, email: string, password: string): Observable<User> {
 
@@ -41,4 +52,19 @@ export class AuthService {
       })
     )
   }
+
+  logout(): Observable<void> {
+    return this.http.get<void>(`${this.baseUrl}/logout`,  { withCredentials: true}).pipe(
+      tap({
+        next: () => {
+          this.user = null;
+        },
+      })
+    );
+  }
+
+  profile():Observable<User> {
+    return this.http.get<User>(`${this.baseUrl}/profile`, { withCredentials: true});
+  }
+
 }

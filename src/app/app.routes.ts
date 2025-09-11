@@ -5,6 +5,7 @@ import { MovieDetailComponent } from './movie-detail-component/movie-detail-comp
 import { MovieFormComponent } from './movie-form-component/movie-form-component';
 import { RegisterComponent } from './register-component/register-component';
 import { LoginComponent } from './login-component/login-component';
+import { ProfileComponent } from './profile-component/profile-component';
 
 
 
@@ -30,5 +31,7 @@ export const routes: Routes = [
     { 
         path: 'login', component:  LoginComponent
     },
-    
+    { 
+        path: 'profile', component:  ProfileComponent
+    },
 ];
